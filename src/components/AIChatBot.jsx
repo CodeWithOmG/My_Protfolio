@@ -74,7 +74,7 @@ export default function AIChatBot({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl animate-in fade-in duration-200">
       <div className="glass-panel max-w-lg w-full rounded-3xl p-6 relative border border-white/20 shadow-2xl flex flex-col h-[580px]">
-        
+
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
@@ -85,7 +85,7 @@ export default function AIChatBot({ isOpen, onClose }) {
             </div>
             <div>
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <span>Om AI Replica</span>
+                <span></span>
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               </h3>
               <p className="text-[11px] font-mono text-apple-muted">
@@ -107,21 +107,18 @@ export default function AIChatBot({ isOpen, onClose }) {
           {messages.map((msg, i) => (
             <div
               key={i}
-              className={`flex items-start gap-2.5 ${
-                msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'
-              }`}
+              className={`flex items-start gap-2.5 ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'
+                }`}
             >
-              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 ${
-                msg.sender === 'user' ? 'bg-apple-accent text-white' : 'bg-white/10 text-apple-purple'
-              }`}>
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 ${msg.sender === 'user' ? 'bg-apple-accent text-white' : 'bg-white/10 text-apple-purple'
+                }`}>
                 {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
               </div>
 
-              <div className={`max-w-[80%] p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
-                msg.sender === 'user'
+              <div className={`max-w-[80%] p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${msg.sender === 'user'
                   ? 'bg-apple-accent text-white rounded-tr-none'
                   : 'bg-white/10 text-apple-text border border-white/10 rounded-tl-none'
-              }`}>
+                }`}>
                 <p>{msg.text}</p>
                 <span className="block text-[10px] text-white/50 mt-1 text-right font-mono">
                   {msg.time}
@@ -133,7 +130,7 @@ export default function AIChatBot({ isOpen, onClose }) {
           {isTyping && (
             <div className="flex items-center gap-2 text-xs font-mono text-apple-muted pl-2">
               <Loader2 className="w-3.5 h-3.5 animate-spin text-apple-accent" />
-              <span>Om AI is generating response...</span>
+              <span></span>
             </div>
           )}
 

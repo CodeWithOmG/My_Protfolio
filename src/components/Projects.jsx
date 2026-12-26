@@ -13,32 +13,27 @@ export default function Projects() {
     : projectsData.filter(p => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-24 relative bg-[#030305]/70 backdrop-blur-sm">
+    <section id="projects" className="py-24 relative section-surface-alt backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Title */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-apple-purple mb-3">
-              <Layers className="w-3.5 h-3.5" />
-              <span>Engineered Work</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Featured <span className="text-gradient-ai">AI & Software</span> Projects
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-apple-text tracking-tight">
+              PROJECTS
             </h2>
           </div>
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md overflow-x-auto">
+          <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 backdrop-blur-md overflow-x-auto">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-medium transition-all whitespace-nowrap ${
-                  activeCategory === cat
-                    ? 'bg-apple-accent text-white shadow-apple-glow'
-                    : 'text-apple-muted hover:text-white hover:bg-white/5'
-                }`}
+                className={`px-4 py-2 rounded-xl text-xs font-medium transition-all whitespace-nowrap ${activeCategory === cat
+                  ? 'bg-apple-accent text-white shadow-apple-glow'
+                  : 'text-apple-muted hover:text-apple-text hover:bg-black/5 dark:hover:bg-white/5'
+                  }`}
               >
                 {cat}
               </button>
@@ -52,12 +47,12 @@ export default function Projects() {
             <div
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className="glass-panel glass-panel-hover rounded-3xl p-6 relative flex flex-col justify-between cursor-pointer group border border-white/10"
+              className="glass-panel glass-panel-hover rounded-3xl p-6 relative flex flex-col justify-between cursor-pointer group border border-black/10 dark:border-white/10"
             >
               <div>
                 {/* Visual Header Badge & Category */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30 text-blue-300">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-gradient-to-r from-blue-500/15 to-purple-500/15 border border-blue-500/30 text-blue-600 dark:text-blue-300">
                     {project.badge}
                   </span>
                   <span className="text-xs font-mono text-apple-muted">
@@ -66,7 +61,7 @@ export default function Projects() {
                 </div>
 
                 {/* Card Title & Tagline */}
-                <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-apple-accent transition-colors flex items-center gap-2">
+                <h3 className="text-2xl font-bold text-apple-text mb-2 group-hover:text-apple-accent transition-colors flex items-center gap-2">
                   <span>{project.title}</span>
                 </h3>
                 <p className="text-xs font-mono text-apple-subtext mb-4">
@@ -84,9 +79,9 @@ export default function Projects() {
                     {project.metrics.map((metric, i) => (
                       <span
                         key={i}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 text-emerald-400 border border-emerald-500/20 flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-black/5 dark:bg-white/5 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 flex items-center gap-1"
                       >
-                        <Activity className="w-3 h-3 text-emerald-400" />
+                        <Activity className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                         {metric}
                       </span>
                     ))}
@@ -96,11 +91,11 @@ export default function Projects() {
 
               {/* Card Footer: Tech tags & Action links */}
               <div>
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10 mb-5">
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-black/10 dark:border-white/10 mb-5">
                   {project.tech.map((t, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 rounded-md text-[10px] font-mono bg-white/5 text-apple-muted border border-white/5"
+                      className="px-2.5 py-1 rounded-md text-[10px] font-mono bg-black/5 dark:bg-white/5 text-apple-muted border border-black/5 dark:border-white/5"
                     >
                       {t}
                     </span>
@@ -116,20 +111,12 @@ export default function Projects() {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-full bg-white/5 hover:bg-white/15 text-apple-muted hover:text-white transition-colors"
+                      className="p-2 rounded-full bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/15 text-apple-muted hover:text-apple-text transition-colors"
                       title="GitHub Repository"
                     >
                       <Github className="w-4 h-4" />
                     </a>
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-full bg-apple-accent/20 hover:bg-apple-accent text-apple-accent hover:text-white transition-colors"
-                      title="Live Demo"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
+
                   </div>
                 </div>
               </div>
@@ -142,13 +129,13 @@ export default function Projects() {
 
       {/* Project Detail Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl animate-in fade-in duration-200">
-          <div className="glass-panel max-w-2xl w-full rounded-3xl p-6 sm:p-8 relative border border-white/20 shadow-2xl max-h-[90vh] overflow-y-auto">
-            
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/80 backdrop-blur-xl animate-in fade-in duration-200">
+          <div className="glass-panel max-w-2xl w-full rounded-3xl p-6 sm:p-8 relative border border-black/15 dark:border-white/20 shadow-2xl max-h-[90vh] overflow-y-auto">
+
             {/* Close Button */}
             <button
               onClick={() => setSelectedProject(null)}
-              className="absolute top-6 right-6 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+              className="absolute top-6 right-6 p-2 rounded-full bg-black/10 dark:bg-white/10 text-apple-text hover:bg-black/20 dark:hover:bg-white/20 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -158,7 +145,7 @@ export default function Projects() {
               <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-apple-accent/20 text-apple-accent border border-apple-accent/30 inline-block mb-3">
                 {selectedProject.badge} • {selectedProject.category}
               </span>
-              <h3 className="text-3xl font-extrabold text-white">
+              <h3 className="text-3xl font-extrabold text-apple-text">
                 {selectedProject.title}
               </h3>
               <p className="text-sm font-mono text-apple-subtext mt-1">
@@ -168,7 +155,7 @@ export default function Projects() {
 
             {/* Body */}
             <div className="space-y-6 text-sm text-apple-muted leading-relaxed">
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-white">
+              <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-apple-text">
                 <h4 className="font-semibold text-xs font-mono text-apple-accent mb-2 uppercase">
                   Architecture & Implementation
                 </h4>
@@ -179,13 +166,13 @@ export default function Projects() {
 
               {/* Metrics */}
               <div>
-                <h4 className="font-semibold text-xs font-mono text-white mb-3 uppercase">
+                <h4 className="font-semibold text-xs font-mono text-apple-text mb-3 uppercase">
                   Performance Benchmarks
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {selectedProject.metrics.map((m, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-white/5 border border-white/10 text-center">
-                      <span className="text-xs font-mono text-emerald-400 font-semibold block">{m}</span>
+                    <div key={idx} className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-center">
+                      <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold block">{m}</span>
                     </div>
                   ))}
                 </div>
@@ -193,12 +180,12 @@ export default function Projects() {
 
               {/* Tech Stack */}
               <div>
-                <h4 className="font-semibold text-xs font-mono text-white mb-3 uppercase">
+                <h4 className="font-semibold text-xs font-mono text-apple-text mb-3 uppercase">
                   Technologies Utilized
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.tech.map((t, idx) => (
-                    <span key={idx} className="px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-white">
+                    <span key={idx} className="px-3 py-1 rounded-full text-xs font-mono bg-black/10 dark:bg-white/10 text-apple-text">
                       {t}
                     </span>
                   ))}
@@ -207,25 +194,17 @@ export default function Projects() {
             </div>
 
             {/* Modal Actions */}
-            <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-end gap-3">
+            <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/10 flex items-center justify-end gap-3">
               <a
                 href={selectedProject.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-full text-xs font-semibold apple-button flex items-center gap-2 text-white"
+                className="px-5 py-2.5 rounded-full text-xs font-semibold apple-button flex items-center gap-2 text-apple-text"
               >
                 <Github className="w-4 h-4" />
                 <span>View Source Code</span>
               </a>
-              <a
-                href={selectedProject.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-full text-xs font-semibold apple-button-primary flex items-center gap-2"
-              >
-                <span>Launch Live App</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+
             </div>
 
           </div>

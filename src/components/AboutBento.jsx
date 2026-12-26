@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, BrainCircuit, Code2, BarChart3, Terminal, CheckCircle2, Sparkles } from 'lucide-react';
+import { GraduationCap, BrainCircuit, Code2, BarChart3, Terminal, CheckCircle2, Sparkles, ExternalLink } from 'lucide-react';
 import { bentoItems } from '../data/portfolioData';
 
 export default function AboutBento() {
@@ -14,20 +14,20 @@ export default function AboutBento() {
   };
 
   return (
-    <section id="about" className="py-24 relative bg-black/70 backdrop-blur-sm">
+    <section id="about" className="py-24 relative section-surface backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-apple-accent">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs font-mono text-apple-accent">
             <Terminal className="w-3.5 h-3.5" />
-            <span>Architecture & Identity</span>
+            <span>About Me</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Designed for <span className="text-gradient-blue">Impact</span> & <span className="text-gradient-purple">Precision</span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-apple-text tracking-tight">
+            Profile & <span className="text-gradient-blue">Background</span>
           </h2>
           <p className="text-base text-apple-muted">
-            Combining rigorous B.Tech Computer Science fundamentals with cutting-edge Artificial Intelligence engineering.
+            A snapshot of my journey as a developer so far.
           </p>
         </div>
 
@@ -39,32 +39,32 @@ export default function AboutBento() {
               className={`${item.span} glass-panel glass-panel-hover p-6 sm:p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between group`}
             >
               {/* Subtle Card Glow background */}
-              <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full blur-3xl group-hover:bg-apple-accent/10 transition-all pointer-events-none" />
+              <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-apple-accent/5 dark:bg-white/5 rounded-full blur-3xl group-hover:bg-apple-accent/10 transition-all pointer-events-none" />
 
               <div>
                 {/* Header Row */}
                 <div className="flex items-center justify-between mb-6">
-                  <div className="p-3 rounded-2xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform">
+                  <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 group-hover:scale-110 transition-transform">
                     {getIcon(item.icon)}
                   </div>
-                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-apple-muted">
+                  <span className="text-[13px] font-mono px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-apple-muted">
                     {item.subtitle}
                   </span>
                 </div>
 
                 {/* Title & Body */}
-                <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                <h3 className="text-2xl sm:text-[26px] font-bold text-apple-text mb-3">
                   {item.title}
                 </h3>
                 {item.description && (
-                  <p className="text-sm text-apple-muted leading-relaxed mb-6">
+                  <p className="text-base text-apple-muted leading-relaxed mb-6">
                     {item.description}
                   </p>
                 )}
               </div>
 
               {/* Specific Content Types */}
-              
+
               {/* Type: Code Snippet Card */}
               {item.type === 'code' && (
                 <div className="mt-4 rounded-2xl bg-[#08080c] border border-white/10 p-4 font-mono text-xs text-apple-subtext overflow-x-auto relative">
@@ -80,19 +80,37 @@ export default function AboutBento() {
                 </div>
               )}
 
-              {/* Type: Stats Bento */}
+              {/* Type: Stats / Coding Profiles Bento */}
               {item.type === 'stats' && item.stats && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-                  {item.stats.map((st, i) => (
-                    <div key={i} className="p-3 rounded-2xl bg-white/5 border border-white/5 text-center">
-                      <div className="text-xl sm:text-2xl font-extrabold text-white">
-                        {st.number}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 relative z-10">
+                  {item.stats.map((st, i) =>
+                    st.url ? (
+                      <a
+                        key={i}
+                        href={st.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-apple-accent/50 hover:bg-black/10 dark:hover:bg-white/10 transition-all text-center flex flex-col items-center justify-center group/link cursor-pointer"
+                      >
+                        <div className="text-xl sm:text-2xl font-extrabold text-apple-text group-hover/link:text-apple-accent transition-colors">
+                          {st.number}
+                        </div>
+                        <div className="text-xs text-apple-accent font-mono mt-1.5 inline-flex items-center gap-1">
+                          <span>{st.label}</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </div>
+                      </a>
+                    ) : (
+                      <div key={i} className="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-center">
+                        <div className="text-xl sm:text-2xl font-extrabold text-apple-text">
+                          {st.number}
+                        </div>
+                        <div className="text-xs text-apple-muted font-mono mt-1.5">
+                          {st.label}
+                        </div>
                       </div>
-                      <div className="text-[11px] text-apple-muted font-mono mt-1">
-                        {st.label}
-                      </div>
-                    </div>
-                  ))}
+                    )
+                  )}
                 </div>
               )}
 
@@ -102,9 +120,9 @@ export default function AboutBento() {
                   {item.tags.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1 rounded-full text-xs font-mono bg-white/5 border border-white/10 text-apple-subtext flex items-center gap-1"
+                      className="px-3.5 py-1.5 rounded-full text-[13px] font-mono bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-apple-subtext flex items-center gap-1.5"
                     >
-                      <CheckCircle2 className="w-3 h-3 text-apple-accent" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-apple-accent" />
                       {tag}
                     </span>
                   ))}

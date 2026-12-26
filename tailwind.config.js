@@ -9,14 +9,14 @@ export default {
     extend: {
       colors: {
         apple: {
-          bg: '#000000',
-          card: '#0d0d11',
-          'card-hover': '#14141c',
-          border: 'rgba(255, 255, 255, 0.08)',
-          'border-hover': 'rgba(255, 255, 255, 0.2)',
-          text: '#f5f5f7',
-          muted: '#86868b',
-          subtext: '#a1a1a6',
+          bg: 'var(--bg-page)',
+          card: 'var(--bg-card)',
+          'card-hover': 'var(--bg-card-hover)',
+          border: 'var(--border-subtle)',
+          'border-hover': 'var(--border-hover)',
+          text: 'var(--text-primary)',
+          muted: 'var(--text-muted)',
+          subtext: 'var(--text-secondary)',
           accent: '#2997ff', // Apple blue
           purple: '#af52de',
           cyan: '#50e3c2',
@@ -25,16 +25,23 @@ export default {
       },
       fontFamily: {
         sans: [
-          'SF Pro Display',
+          'DM Sans',
           '-apple-system',
           'BlinkMacSystemFont',
-          'Inter',
           'Segoe UI',
           'Roboto',
           'Helvetica Neue',
+          'Arial',
           'sans-serif'
         ],
-        mono: ['JetBrains Mono', 'Fira Code', 'Menlo', 'monospace']
+        mono: [
+          'DM Sans',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif'
+        ]
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
